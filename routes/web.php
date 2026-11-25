@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\OnboadringController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -15,6 +16,8 @@ Route::get('/onboarding/member-create', function () {
 Route::get('/onboarding/member-edit', function () {
     return view('onboarding.member-edit');
 })->name('onboarding.member-edit');
+// オンボーディング：家族メンバー登録処理
+Route::post('/onboarding', [OnboadringController::class, 'store'])->name('onboarding.store');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
