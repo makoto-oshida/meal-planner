@@ -31,7 +31,7 @@ class StoreFamilyMemberRequest extends FormRequest
             'allergies.*' => ['string', Rule::in(array_keys(FamilyMember::ALLERGIES))],
             'allergy_other' => ['nullable', 'string', 'max:300'],
             'not_like_foods' => ['nullable', 'string', 'max:300'],
-            'portion_size' => ['required', Rule::in(FamilyMember::PORTION_SIZES),],
+            'portion_size' => ['required', Rule::in(FamilyMember::PORTION_SIZES)],
         ];
     }
 

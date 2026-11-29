@@ -19,7 +19,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('onboarding.member-edit');
     // オンボーディング：家族メンバー登録処理
     Route::post('/onboarding', [OnboardingController::class, 'store'])->name('onboarding.store');
+    Route::post('/onboarding/completed', [OnboardingController::class, 'completed'])->name('onboarding.completed');
     Route::view('dashboard', 'dashboard')->name('dashboard');
 });
 
-require __DIR__ . '/settings.php';
+require __DIR__.'/settings.php';

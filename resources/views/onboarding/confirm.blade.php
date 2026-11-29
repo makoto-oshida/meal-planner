@@ -1,6 +1,11 @@
 <div class="hidden" data-step data-view="3">
     <h1 class="mt-6 w-full text-center text-2xl font-bold">登録の内容を確認しましょう。</h1>
     <p class=" w-full text-center text-gray-500">以下の内容で登録します。<br>よろしいですか？</p>
+    @error('family_member')
+        <p class="text-red-500 text-sm">
+            {{ $message }}
+        </p>
+    @enderror
     <ul>
         <li>
             <div class="flex items-center gap-3 border rounded-sm py-2 mt-2">
@@ -38,5 +43,13 @@
             </div>
         </li>
     </ul>
-    <x-step-buttons class="mt-4" />
+    <form action="{{ route('onboarding.completed') }}" method="post">
+        @csrf
+
+        <div class="flex justify-between mt-4">
+            <flux:button type="button" variant="outline" color="gray" data-prev-btn>戻る</flux:button>
+            <flux:button type="submit" variant="primary" color="green">次へ</flux:button>
+        </div>
+    </form>
+
 </div>
