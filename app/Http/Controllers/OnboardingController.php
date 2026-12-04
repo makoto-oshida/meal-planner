@@ -41,7 +41,7 @@ class OnboardingController extends Controller
         $user->onboarding_completed_at = now();
         $user->save();
 
-        return redirect()->route('onboarding.index', ['step' => 4]);
+        return redirect()->route('onboarding-complete');
     }
     // 家族メンバーの編集画面にアクセスされたら編集form画面で、そのメンバーの情報を表示させておく
     // 家族メンバーの編集が終わったらDBデータを更新する
