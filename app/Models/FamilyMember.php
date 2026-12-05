@@ -35,6 +35,24 @@ class FamilyMember extends Model
         'portion_size',
     ];
 
+    // allergiesが一つでも登録されているか
+    public function hasAllergies(): bool
+    {
+        return ! empty($this->allergies) || ! empty($this->allergy_other);
+    }
+
+    // allergy_otherが登録されているか
+    public function hasAllergyOther(): bool
+    {
+        return ! empty($this->allergy_other);
+    }
+
+    // 嫌いな食べ物が登録されているか
+    public function hasNotLikeFoods(): bool
+    {
+        return ! empty($this->not_like_foods);
+    }
+
     protected function casts(): array
     {
         return [

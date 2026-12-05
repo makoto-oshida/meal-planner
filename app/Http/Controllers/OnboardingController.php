@@ -5,9 +5,19 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreFamilyMemberRequest;
 use App\Models\FamilyMember;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class OnboardingController extends Controller
 {
+    // オンボーディングの画面表示
+    public function index(Request $request): View
+    {
+        // ログインユーザーに紐づく家族メンバーを取得
+        $members = $request->user()->family_members()->get();
+
+        return view('onboarding.index', compact('members'));
+    }
+
     // form送信された内容をDBに登録する
     public function store(StoreFamilyMemberRequest $request)
     {
