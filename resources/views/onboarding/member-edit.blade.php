@@ -44,7 +44,7 @@
 
             {{-- アレルギーをforeachで配列の中から取り出して表示する --}}
             @php
-                $allergeies = [
+                $allergies = [
                     'egg' => '卵',
                     'milk' => '乳',
                     'wheat' => '小麦',
@@ -60,10 +60,10 @@
             <fieldset>
                 <legend class="mb-2 font-medium">アレルギー</legend>
                 <div class="flex flex-wrap gap-2">
-                    @foreach ($allergeies as $allergeyKey => $allergeyValue)
+                    @foreach ($allergies as $allergyKey => $allergyValue)
                         <label class="allergy-option cursor-pointer rounded-lg border px-4 py-2">
-                            <input type="checkbox" name="allergies[]" value="{{ $allergeyKey }}"
-                                class="sr-only">{{ $allergeyValue }}
+                            <input type="checkbox" name="allergies[]" value="{{ $allergyKey }}"
+                                class="sr-only">{{ $allergyValue }}
                         </label>
                     @endforeach
                 </div>

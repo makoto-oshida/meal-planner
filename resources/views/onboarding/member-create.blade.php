@@ -48,7 +48,7 @@
 
             {{-- アレルギーをforeachで配列の中から取り出して表示する --}}
             @php
-                $allergeies = \App\Models\FamilyMember::ALLERGIES;
+                $allergies = \App\Models\FamilyMember::ALLERGIES;
             @endphp
             {{-- アレルギー --}}
             <fieldset>
@@ -59,10 +59,10 @@
                     <x-error-message name="allergies.*" />
                 @endif
                 <div class="flex flex-wrap gap-2">
-                    @foreach ($allergeies as $allergeyKey => $allergeyValue)
+                    @foreach ($allergies as $allergyKey => $allergyValue)
                         <label class="allergy-option cursor-pointer rounded-lg border px-4 py-2">
-                            <input type="checkbox" name="allergies[]" value="{{ $allergeyKey }}"
-                                class="sr-only">{{ $allergeyValue }}
+                            <input type="checkbox" name="allergies[]" value="{{ $allergyKey }}"
+                                class="sr-only">{{ $allergyValue }}
                         </label>
                     @endforeach
                 </div>
