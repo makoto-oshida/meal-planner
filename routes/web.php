@@ -14,9 +14,8 @@ Route::middleware(['auth', 'verified', EnsureOnboardingNotCompleted::class])->gr
         return view('onboarding.member-create');
     })->name('onboarding.member-create');
     // オンボーディング：家族メンバー編集画面
-    Route::get('/onboarding/member-edit', function () {
-        return view('onboarding.member-edit');
-    })->name('onboarding.member-edit');
+    Route::get('/onboarding/member/{id}/edit', [OnboardingController::class, 'edit'])
+        ->name('onboarding.member-edit');
     // オンボーディング：家族メンバー登録処理
     Route::post('/onboarding', [OnboardingController::class, 'store'])->name('onboarding.store');
     // オンボーディング：完了判定を保存

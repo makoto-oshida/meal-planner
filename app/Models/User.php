@@ -65,7 +65,7 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     // ユーザーが登録した家族メンバー（１対多）
-    public function family_members(): HasMany
+    public function familyMembers(): HasMany
     {
         return $this->hasMany(FamilyMember::class);
     }

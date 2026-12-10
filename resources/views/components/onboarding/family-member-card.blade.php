@@ -8,7 +8,7 @@
             <p class="text-gray-300 font-medium">{{ $member->age_group }}</p>
         </div>
         <div class="ml-auto px-4 py-2">
-            <flux:button variant="outline" class="!bg-gray-100" href="{{ route('onboarding.member-edit') }}">編集
+            <flux:button variant="outline" class="!bg-gray-100" href="{{ route('onboarding.member-edit', ['id' => $member->id]) }}">編集
             </flux:button>
         </div>
     </div>

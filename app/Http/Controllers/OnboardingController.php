@@ -13,7 +13,7 @@ class OnboardingController extends Controller
     public function index(Request $request): View
     {
         // ログインユーザーに紐づく家族メンバーを取得
-        $members = $request->user()->family_members()->get();
+        $members = $request->user()->familyMembers()->get();
 
         return view('onboarding.index', compact('members'));
     }
@@ -53,6 +53,13 @@ class OnboardingController extends Controller
 
         return redirect()->route('onboarding-complete');
     }
+
     // 家族メンバーの編集画面にアクセスされたら編集form画面で、そのメンバーの情報を表示させておく
+    public function edit(Request $request, $id)
+    {
+        $member = $request->user()->familyMembers()->findOrFail($id);
+
+        return view('onboarding.member-edit', compact('member'));
+    }
     // 家族メンバーの編集が終わったらDBデータを更新する
 }
