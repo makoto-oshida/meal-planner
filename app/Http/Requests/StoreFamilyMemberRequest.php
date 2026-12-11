@@ -17,6 +17,14 @@ class StoreFamilyMemberRequest extends FormRequest
         return true;
     }
 
+    // アレルギーが未選択の場合、バリデーション前に空配列を使う
+    protected function prepareForValidation(): void
+    {
+        $this->mergeIfMissing([
+            'allergies' => [],
+        ]);
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
