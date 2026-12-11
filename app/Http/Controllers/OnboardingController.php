@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreFamilyMemberRequest;
+use App\Http\Requests\UpdateFamilyMemberRequest;
 use App\Models\FamilyMember;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -61,5 +62,17 @@ class OnboardingController extends Controller
 
         return view('onboarding.member-edit', compact('member'));
     }
+
     // 家族メンバーの編集が終わったらDBデータを更新する
+    public function update(UpdateFamilyMemberRequest $request, $id)
+    {
+        // 更新対象の取得・所有者確認
+        $member = $request->user()->familyMembers()->findOrFail($id);
+        // バリデーション済みの値を取得
+        $validated = $request->validated();
+        // DBのデータを更新
+        $member->update($validated);
+
+        return redirect()->route('onboarding.index', ['step' => 2]);
+    }
 }
