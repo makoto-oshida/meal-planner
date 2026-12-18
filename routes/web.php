@@ -20,9 +20,14 @@ Route::middleware(['auth', 'verified', EnsureOnboardingNotCompleted::class])->gr
     Route::put('onboarding/member/{id}', [OnboardingController::class, 'update'])
         ->name('onboarding.member-update');
     // オンボーディング：家族メンバー登録処理
-    Route::post('/onboarding', [OnboardingController::class, 'store'])->name('onboarding.store');
+    Route::post('/onboarding', [OnboardingController::class, 'store'])
+        ->name('onboarding.store');
+    // オンボーディング： 家族メンバー削除処理
+    Route::delete('/onboarding/member/{id}', [OnboardingController::class, 'destroy'])
+        ->name('onboarding.member-delete');
     // オンボーディング：完了判定を保存
-    Route::post('/onboarding/completed', [OnboardingController::class, 'completed'])->name('onboarding.completed');
+    Route::post('/onboarding/completed', [OnboardingController::class, 'completed'])
+        ->name('onboarding.completed');
 });
 
 Route::middleware(['auth', 'verified', EnsureOnboardingCompleted::class])->group(function () {
