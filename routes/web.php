@@ -17,7 +17,7 @@ Route::middleware(['auth', 'verified', EnsureOnboardingNotCompleted::class])->gr
     Route::get('/onboarding/member/{id}/edit', [OnboardingController::class, 'edit'])
         ->name('onboarding.member-edit');
     // オンボーディング：家族メンバー編集処理
-    Route::put('onboarding/member/{id}', [OnboardingController::class, 'update'])
+    Route::put('/onboarding/member/{id}', [OnboardingController::class, 'update'])
         ->name('onboarding.member-update');
     // オンボーディング：家族メンバー登録処理
     Route::post('/onboarding', [OnboardingController::class, 'store'])
@@ -32,10 +32,13 @@ Route::middleware(['auth', 'verified', EnsureOnboardingNotCompleted::class])->gr
 
 Route::middleware(['auth', 'verified', EnsureOnboardingCompleted::class])->group(function () {
     // オンボーディング：完了画面
-    Route::view('/onboarding/complete', 'onboarding.complete')->name('onboarding-complete');
+    Route::view('/onboarding/complete', 'onboarding.complete')
+        ->name('onboarding-complete');
     // アプリtop画面
-    Route::view('/', 'welcome')->name('home');
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::view('/', 'welcome')
+        ->name('home');
+    Route::view('dashboard', 'dashboard')
+        ->name('dashboard');
 });
 
 require __DIR__.'/settings.php';
