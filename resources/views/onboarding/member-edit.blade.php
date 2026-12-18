@@ -20,7 +20,7 @@
             <div>
                 <label for="name" class="mb-2 block font-medium">名前</label>
                 <x-error-message name="name" />
-                <input type="text" name="name" placeholder="例：父、母、長男"
+                <input type="text" name="name" id="name" placeholder="例：父、母、長男"
                     class="w-full rounded-lg border border-gray-300 px-4 py-3" value="{{ old('name', $member->name) }}">
             </div>
 
@@ -74,17 +74,17 @@
 
             {{-- その他のアレルギー --}}
             <div>
-                <label for="" class="mb-2 block font-medium">その他のアレルギー</label>
+                <label for="allergy_other" class="mb-2 block font-medium">その他のアレルギー</label>
                 <x-error-message name='allergy_other' />
-                <input type="text" name="allergy_other" placeholder="例：りんご、バナナ"
+                <input type="text" name="allergy_other" id="allergy_other" 例：りんご、バナナ"
                     class="w-full rounded-lg border border-gray-300 px-4 py-3" value="{{ old('allergy_other', $member->allergy_other) }}">
             </div>
 
             {{-- 苦手な食べ物 --}}
             <div>
-                <label for="" class="mb-2 block font-medium">苦手な食べ物</label>
+                <label for="not_like_foods" class="mb-2 block font-medium">苦手な食べ物</label>
                 <x-error-message name='not_like_foods' />
-                <input type="text" name="not_like_foods" placeholder="例：ピーマン、なす"
+                <input type="text" name="not_like_foods" id="not_like_foods" placeholder="例：ピーマン、なす"
                     class="w-full rounded-lg border border-gray-300 px-4 py-3" value="{{ old('not_like_foods', $member->not_like_foods) }}">
             </div>
 
