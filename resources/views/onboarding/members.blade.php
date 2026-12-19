@@ -6,7 +6,6 @@
             <x-onboarding.family-member-card :member="$member" />
         @empty
             <x-onboarding.error-not-member />
-    家族メンバーがいません
 </p>
 
         @endforelse
