@@ -36,7 +36,6 @@
         @include('onboarding.welcome')
         @include('onboarding.members')
         @include('onboarding.confirm')
-        @include('onboarding.compleat')
     </main>
 </body>
 
