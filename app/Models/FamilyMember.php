@@ -57,6 +57,7 @@ class FamilyMember extends Model
     {
         return [
             'allergies' => 'array',
+            'portion_size' => 'decimal:1',
         ];
     }
 }

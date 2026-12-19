@@ -13,11 +13,24 @@
                 <div class="flex items-center gap-3 border rounded-sm py-2 mt-2">
                     <img src="{{ asset('images/adult.svg') }}" alt="adultIcon" class="w-8 h-8 ml-4">
                     <div>
+                        {{-- 名前 --}}
                         <h3>{{ $member->name }}</h3>
-
-                        <p class="text-gray-400 font-medium">{{ $member->age_group }}：<span
-                                class="text-orange-400">{{ $member->portion_size }}</span></p>
-
+                        {{-- 大人子供の区分：食べる量 --}}
+                        <p class="text-gray-400 font-medium">
+                            {{ match ($member->age_group) {
+                                'adult' => '大人',
+                                'child' => '子供',
+                                default => '未設定',
+                            } }}：<span
+                                class="text-orange-400">
+                                {{ match ($member->portion_size) {
+                                    '1.5' => '多め',
+                                    '1.0' => '普通',
+                                    '0.7' => '少なめ',
+                                    default => '未設定',
+                                } }}</span>
+                        </p>
+                        {{-- アレルギー --}}
                         <p class="text-gray-400 font-medium">アレルギー：
                             @if ($member->hasAllergies())
                                 {{-- tureの時の表示　--}}
@@ -30,14 +43,14 @@
                                 <span class="text-orange-400">なし</span>
                             @endif
                         </p>
-                        
+                        {{-- その他のアレルギー --}}
                         <p class="text-gray-400 font-medium">その他のアレルギー：
                             @if ($member->hasAllergyOther())
                                 <span class="text-orange-400">{{ $member->allergy_other }}</span>
                             @else
                                 <span class="text-orange-400">なし</span>
                             @endif
-
+                            {{-- 嫌いな食べ物 --}}
                         <p class="text-gray-400 font-medium">嫌いな食べ物：
                             @if ($member->hasNotLikeFoods())
                                 <span class="text-orange-400">{{ $member->not_like_foods }}</span>
@@ -49,7 +62,7 @@
                 </div>
             </li>
         @empty
-        <x-onboarding.error-not-member />
+            <x-onboarding.error-not-member />
         @endforelse
     </ul>
     <form action="{{ route('onboarding.completed') }}" method="post">
