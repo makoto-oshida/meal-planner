@@ -77,12 +77,13 @@ class OnboardingController extends Controller
     }
 
     // 家族メンバーの削除をする
-public function destroy(Request $request, $id)
-{
-    // 削除対象者の取得・所有者確認
-    $member = $request->user()->familyMembers()->findOrFail($id);
-    // 対象のメンバー削除
-    $member->delete();
-    return redirect()->route('onboarding.index', ['step' => 2]);
-}
+    public function destroy(Request $request, $id)
+    {
+        // 削除対象者の取得・所有者確認
+        $member = $request->user()->familyMembers()->findOrFail($id);
+        // 対象のメンバー削除
+        $member->delete();
+
+        return redirect()->route('onboarding.index', ['step' => 2]);
+    }
 }
